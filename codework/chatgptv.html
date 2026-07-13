@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>MEF Climate Community</title>
+  <meta
+    name="description"
+    content="A pathway into climate projects, research, accelerators, funding, mentorship, events, and participation."
+  />
+
+  <style>
+    :root {
+      --white: #ffffff;
+      --black: #000000;
+      --red: #e50000;
+      --muted: rgba(0, 0, 0, 0.66);
+      --line: rgba(0, 0, 0, 0.22);
+      --max-width: 1240px;
+
+      /* Major Third: 1.25 */
+      --step--1: 0.8rem;
+      --step-0: 1rem;
+      --step-1: 1.25rem;
+      --step-2: 1.563rem;
+      --step-3: 1.953rem;
+      --step-4: 2.441rem;
+      --step-5: 3.052rem;
+      --step-6: 3.815rem;
+      --step-7: 4.768rem;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--black);
+      background: var(--white);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: var(--step-0);
+      line-height: 1.5;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    :focus-visible {
+      outline: 3px solid var(--red);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: min(calc(100% - 48px), var(--max-width));
+      margin-inline: auto;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      margin: 0;
+      font-weight: 900;
+      line-height: 1.02;
+      letter-spacing: -0.045em;
+    }
+
+    h1 { font-size: clamp(var(--step-5), 6vw, var(--step-7)); }
+    h2 { font-size: clamp(var(--step-3), 4vw, var(--step-5)); }
+    h3 { font-size: var(--step-2); }
+    h4 { font-size: var(--step-1); }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.96);
+      border-top: 5px solid var(--red);
+      border-bottom: 1px solid var(--black);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .brand {
+      font-size: var(--step-1);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+
+    .brand span { color: var(--red); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: var(--step--1);
+      font-weight: 800;
+    }
+
+    .nav-links > a:not(.button) {
+      padding-block: 4px;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-links > a:not(.button):hover { border-color: var(--red); }
+
+    .button {
+      display: inline-flex;
+      min-height: 50px;
+      padding: 0 24px;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--black);
+      border-radius: 0;
+      font-size: var(--step--1);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: 0.035em;
+      text-transform: uppercase;
+      transition: color 150ms ease, background 150ms ease, transform 150ms ease;
+    }
+
+    .button:hover { transform: translate(-3px, -3px); }
+
+    .button-primary {
+      color: var(--white);
+      background: var(--red);
+      border-color: var(--red);
+      box-shadow: 4px 4px 0 var(--black);
+    }
+
+    .button-primary:hover { background: var(--black); border-color: var(--black); }
+
+    .button-secondary { background: var(--white); }
+    .button-secondary:hover { color: var(--white); background: var(--black); }
+
+    .hero { padding: 64px 0 80px; }
+
+    .hero-shell {
+      display: grid;
+      grid-template-columns: 52fr 48fr;
+      min-height: 610px;
+      overflow: hidden;
+      border: 2px solid var(--black);
+      box-shadow: 12px 12px 0 var(--red);
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(40px, 6vw, 76px);
+      border-right: 2px solid var(--black);
+    }
+
+    .hero h1 { max-width: 8ch; }
+
+    .hero h2 {
+      max-width: 15ch;
+      margin-top: 24px;
+      font-size: var(--step-3);
+      line-height: 1.12;
+    }
+
+    .hero .pointers { margin-top: 28px; }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .hero-visual { min-height: 610px; overflow: hidden; }
+
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 68% center;
+      filter: contrast(1.06) saturate(0.88);
+      transition: transform 450ms ease;
+    }
+
+    .hero-shell:hover .hero-visual img { transform: scale(1.025); }
+
+    section { padding: 96px 0; }
+    main > section + section { border-top: 1px solid var(--black); }
+
+    .section-heading {
+      display: grid;
+      grid-template-columns: minmax(260px, 0.8fr) minmax(320px, 1.2fr);
+      gap: 48px;
+      align-items: end;
+      margin-bottom: 52px;
+      padding-left: 22px;
+      border-left: 8px solid var(--red);
+    }
+
+    .section-heading h3 {
+      max-width: 22ch;
+      padding-bottom: 4px;
+    }
+
+    .section-heading-center {
+      display: block;
+      margin-bottom: 48px;
+      padding-left: 0;
+      border-left: 0;
+      text-align: center;
+    }
+
+    .section-heading-center h3 {
+      max-width: none;
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: var(--step-0);
+      font-weight: 400;
+      line-height: 1.5;
+      letter-spacing: 0;
+    }
+
+    .audience-cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .audience-card {
+      padding: 24px 26px 26px;
+      border: 1px solid var(--black);
+      background: var(--white);
+    }
+
+    .audience-card h3 {
+      font-size: var(--step-1);
+      line-height: 1.2;
+    }
+
+    .audience-card p {
+      margin: 10px 0 16px;
+      color: var(--muted);
+      font-size: var(--step-0);
+      line-height: 1.5;
+    }
+
+    .audience-pointers {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .audience-pointers ul {
+      margin: 0;
+      padding: 0 0 0 16px;
+      font-size: var(--step--1);
+      line-height: 1.7;
+    }
+
+    .audience-pointers li::marker { color: var(--red); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border: 1px solid var(--black);
+    }
+
+    .card {
+      min-height: 100%;
+      padding: 30px;
+      border: 1px solid var(--black);
+      background: var(--white);
+    }
+
+    .card h3 { margin-bottom: 22px; }
+
+    .card h4 {
+      margin-bottom: 18px;
+      padding-top: 18px;
+      border-top: 4px solid var(--red);
+    }
+
+    .pointers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 0;
+      margin: 0;
+      padding: 0;
+      color: var(--muted);
+      list-style: none;
+    }
+
+    .pointers li { display: inline; }
+
+    .pointers li:not(:last-child)::after {
+      content: "·";
+      margin: 0 8px;
+      color: var(--red);
+      font-weight: 900;
+    }
+
+    .access-rows { display: grid; gap: 22px; }
+
+    .access-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      border: 1px solid var(--black);
+      background: var(--white);
+    }
+
+    .access-media {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+      border-right: 1px solid var(--black);
+      background: repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.05) 0 10px, transparent 10px 20px);
+      color: var(--muted);
+      font-size: var(--step--1);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .access-row:nth-child(even) .access-media {
+      order: 2;
+      border-right: 0;
+      border-left: 1px solid var(--black);
+    }
+
+    .access-body {
+      align-self: center;
+      padding: 28px 30px;
+    }
+
+    .access-body p {
+      margin: 10px 0 16px;
+      color: var(--muted);
+    }
+
+    .access-body .pointers { font-size: var(--step--1); }
+
+    .pathway-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .pathway-card {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .pathway-card .number {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      color: var(--white);
+      background: var(--red);
+      font-size: var(--step-0);
+      font-weight: 900;
+    }
+
+    .pathway-card h3 { margin: 6px 0 18px; }
+
+    .cta {
+      padding: clamp(44px, 7vw, 84px);
+      color: var(--white);
+      background: var(--black);
+      border-bottom: 12px solid var(--red);
+    }
+
+    .cta h2 { max-width: 16ch; }
+    .cta h3 { max-width: 22ch; margin-top: 24px; }
+    .cta .pointers { max-width: 760px; margin-top: 28px; color: rgba(255, 255, 255, 0.72); }
+    .cta .button { margin-top: 34px; }
+    .cta .button-primary { box-shadow: 4px 4px 0 var(--white); }
+
+    .philosophy {
+      display: grid;
+      grid-template-columns: minmax(220px, 0.6fr) minmax(360px, 1.4fr);
+      gap: 48px;
+      align-items: start;
+    }
+
+    blockquote {
+      margin: 0;
+      padding-left: 26px;
+      border-left: 8px solid var(--red);
+      font-size: clamp(var(--step-2), 3vw, var(--step-4));
+      font-weight: 900;
+      line-height: 1.22;
+      letter-spacing: -0.035em;
+    }
+
+    footer {
+      padding: 32px 0 48px;
+      color: var(--muted);
+      font-size: var(--step--1);
+    }
+
+    .footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-top: 24px;
+      border-top: 1px solid var(--black);
+    }
+
+    @media (max-width: 1040px) {
+      .hero-shell { grid-template-columns: 1fr; }
+      .hero-copy { border-right: 0; border-bottom: 2px solid var(--black); }
+      .hero-visual { min-height: 480px; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .audience-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 720px) {
+      .container { width: min(calc(100% - 24px), var(--max-width)); }
+      .nav { min-height: 66px; }
+      .brand { max-width: 12ch; font-size: var(--step-0); }
+      .nav-links > a:not(.button) { display: none; }
+      .nav-links { gap: 0; }
+      .nav-links .button { min-height: 42px; padding: 0 16px; }
+      .hero { padding: 32px 0 52px; }
+      .hero-shell { min-height: 0; box-shadow: 7px 7px 0 var(--red); }
+      .hero-copy { padding: 34px 24px 40px; }
+      .hero h2 { font-size: var(--step-2); }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-visual { min-height: 340px; }
+      section { padding: 68px 0; }
+      .section-heading,
+      .philosophy { grid-template-columns: 1fr; gap: 20px; }
+      .section-heading { margin-bottom: 36px; }
+      .section-heading-center { margin-bottom: 32px; }
+      .grid { grid-template-columns: 1fr; }
+      .card { padding: 26px 24px; }
+      .audience-cards { grid-template-columns: 1fr; }
+      .audience-card { padding: 22px 20px; }
+      .access-row { grid-template-columns: 1fr; }
+      .access-media,
+      .access-row:nth-child(even) .access-media {
+        order: 0;
+        min-height: 160px;
+        border-right: 0;
+        border-left: 0;
+        border-bottom: 1px solid var(--black);
+      }
+      .access-body { padding: 22px 20px 24px; }
+      .pathway-card { grid-template-columns: auto 1fr; }
+      .footer-row { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#top">MEF <span>Climate Community</span></a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#who-is-it-for">Who Is It For?</a>
+        <a href="#what-can-you-access">What Can You Access?</a>
+        <a href="#your-pathway">Your Pathway</a>
+        <a class="button button-primary" href="#join-the-mef-climate-community">Join</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="container">
+        <div class="hero-shell">
+          <div class="hero-copy">
+            <h1 id="page-title">MEF Climate Community</h1>
+            <h2>Your Pathway into Climate Action</h2>
+
+            <ul class="pointers" aria-label="Community opportunities">
+              <li>Projects</li>
+              <li>Research</li>
+              <li>Accelerators</li>
+              <li>Funding</li>
+              <li>Mentorship</li>
+              <li>Events</li>
+            </ul>
+
+            <div class="hero-actions">
+              <a class="button button-primary" href="#join-the-mef-climate-community">Join the Community</a>
+              <a class="button button-secondary" href="#what-can-you-access">Explore Opportunities</a>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <img
+              src="assets/pathway-climate-action-hero.png"
+              alt="An earthen path leading to people planting and caring for trees, with a city and university dome in the distance"
+              width="1536"
+              height="1024"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="who-is-it-for" aria-labelledby="who-title">
+      <div class="container">
+        <header class="section-heading section-heading-center">
+          <h2 id="who-title">Who Is It For?</h2>
+          <h3>Find your place in the climate ecosystem</h3>
+        </header>
+
+        <div class="audience-cards">
+          <article class="audience-card">
+            <h3>Students &amp; Young Professionals</h3>
+            <p>Start your climate career with real projects, guided learning, and networks.</p>
+            <div class="audience-pointers">
+              <ul><li>Internships</li><li>Projects</li><li>Learning</li></ul>
+              <ul><li>Certificates</li><li>Research</li><li>Networks</li></ul>
+            </div>
+          </article>
+
+          <article class="audience-card">
+            <h3>Volunteers &amp; Creators</h3>
+            <p>Put your creative and practical skills to work on campaigns that matter.</p>
+            <div class="audience-pointers">
+              <ul><li>Writing</li><li>Design</li><li>Storytelling</li></ul>
+              <ul><li>Research</li><li>Events</li><li>Campaigns</li></ul>
+            </div>
+          </article>
+
+          <article class="audience-card">
+            <h3>Founders &amp; Innovators</h3>
+            <p>Grow your climate solution with mentors, pilots, and access to capital.</p>
+            <div class="audience-pointers">
+              <ul><li>Accelerators</li><li>Mentors</li><li>Investors</li></ul>
+              <ul><li>Demo Days</li><li>Pilots</li><li>Funding</li></ul>
+            </div>
+          </article>
+
+          <article class="audience-card">
+            <h3>Researchers &amp; Professionals</h3>
+            <p>Publish, collaborate, and mentor the next generation of climate talent.</p>
+            <div class="audience-pointers">
+              <ul><li>Reports</li><li>Working Groups</li><li>Speaking</li></ul>
+              <ul><li>Research</li><li>Mentoring</li><li>Collaboration</li></ul>
+            </div>
+          </article>
+
+          <article class="audience-card">
+            <h3>Investors &amp; Donors</h3>
+            <p>Back credible climate solutions, from curated deals to long-term grants.</p>
+            <div class="audience-pointers">
+              <ul><li>Curated Deals</li><li>Demo Days</li><li>Founders</li></ul>
+              <ul><li>Fellowships</li><li>Grants</li><li>Impact Investment</li></ul>
+            </div>
+          </article>
+
+          <article class="audience-card">
+            <h3>Corporates &amp; CSR Teams</h3>
+            <p>Deploy climate capital, talent, and partnerships with confidence.</p>
+            <div class="audience-pointers">
+              <ul><li>Projects</li><li>CSR Grants</li><li>Partnerships</li></ul>
+              <ul><li>Employee Engagement</li><li>Impact Monitoring</li></ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="what-can-you-access" aria-labelledby="access-title">
+      <div class="container">
+        <header class="section-heading section-heading-center">
+          <h2 id="access-title">What Can You Access?</h2>
+          <h3>Opportunities across the MEF ecosystem</h3>
+        </header>
+
+        <div class="access-rows">
+          <article class="access-row">
+            <div class="access-media" role="img" aria-label="Image placeholder">Image</div>
+            <div class="access-body">
+              <h3>Climate Projects</h3>
+              <p>Hands-on initiatives where members contribute to real environmental outcomes.</p>
+              <ul class="pointers"><li>Field Initiatives</li><li>Research</li><li>Volunteering</li><li>Startup Pilots</li><li>Local Action</li></ul>
+            </div>
+          </article>
+
+          <article class="access-row">
+            <div class="access-media" role="img" aria-label="Image placeholder">Image</div>
+            <div class="access-body">
+              <h3>Research &amp; Reports</h3>
+              <p>Knowledge that keeps the community informed and credible.</p>
+              <ul class="pointers"><li>Sector Reports</li><li>Case Studies</li><li>Research</li><li>Policy Insights</li></ul>
+            </div>
+          </article>
+
+          <article class="access-row">
+            <div class="access-media" role="img" aria-label="Image placeholder">Image</div>
+            <div class="access-body">
+              <h3>Accelerators</h3>
+              <p>Structured support for early-stage climate solutions.</p>
+              <ul class="pointers"><li>Learning</li><li>Mentorship</li><li>Partnerships</li><li>Market Access</li></ul>
+            </div>
+          </article>
+
+          <article class="access-row">
+            <div class="access-media" role="img" aria-label="Image placeholder">Image</div>
+            <div class="access-body">
+              <h3>Events &amp; Demo Days</h3>
+              <p>Where the ecosystem meets, presents, and connects.</p>
+              <ul class="pointers"><li>Founders</li><li>Investors</li><li>Researchers</li><li>Corporates</li><li>Policymakers</li></ul>
+            </div>
+          </article>
+
+          <article class="access-row">
+            <div class="access-media" role="img" aria-label="Image placeholder">Image</div>
+            <div class="access-body">
+              <h3>Funding &amp; Mentorship</h3>
+              <p>Guidance and capital to move ideas forward.</p>
+              <ul class="pointers"><li>Founder Guidance</li><li>Grants</li><li>Investor Readiness</li><li>Specialist Networks</li></ul>
+            </div>
+          </article>
+
+          <article class="access-row">
+            <div class="access-media" role="img" aria-label="Image placeholder">Image</div>
+            <div class="access-body">
+              <h3>Investment Pipeline</h3>
+              <p>A curated view of climate startups ready for capital.</p>
+              <ul class="pointers"><li>Climate Startups</li><li>Deal Flow</li><li>Founder Showcases</li><li>Investment</li></ul>
+            </div>
+          </article>
+
+          <article class="access-row">
+            <div class="access-media" role="img" aria-label="Image placeholder">Image</div>
+            <div class="access-body">
+              <h3>CSR Grant Deployment</h3>
+              <p>A clear route for corporates to fund climate work.</p>
+              <ul class="pointers"><li>Identify</li><li>Design</li><li>Fund</li><li>Implement</li></ul>
+            </div>
+          </article>
+
+          <article class="access-row">
+            <div class="access-media" role="img" aria-label="Image placeholder">Image</div>
+            <div class="access-body">
+              <h3>Impact Monitoring</h3>
+              <p>Transparent tracking of outcomes across the ecosystem.</p>
+              <ul class="pointers"><li>Outcomes</li><li>Participation</li><li>Environmental Impact</li><li>Grant Capital</li></ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="what-can-you-gain" aria-labelledby="gain-title">
+      <div class="container">
+        <header class="section-heading">
+          <h2 id="gain-title">What Can You Gain?</h2>
+          <h3>Build Experience, Access, and Credibility</h3>
+        </header>
+
+        <div class="grid">
+          <article class="card"><h3>Certificates &amp; Experience</h3><ul class="pointers"><li>Projects</li><li>Internships</li><li>Volunteering</li><li>Research</li><li>Learning</li></ul></article>
+          <article class="card"><h3>Climate Career Pathways</h3><ul class="pointers"><li>Organisations</li><li>Mentors</li><li>Internships</li><li>Projects</li><li>Roles</li></ul></article>
+          <article class="card"><h3>Founder &amp; Alumni Network</h3><ul class="pointers"><li>Founders</li><li>Mentors</li><li>Experts</li><li>Investors</li><li>Alumni</li></ul></article>
+          <article class="card"><h3>Funding Opportunities</h3><ul class="pointers"><li>Accelerators</li><li>Grants</li><li>Fellowships</li><li>Investment</li><li>Partnerships</li></ul></article>
+          <article class="card"><h3>Demo Days &amp; Investor Access</h3><ul class="pointers"><li>Present</li><li>Meet Investors</li><li>Partnerships</li><li>Capital</li></ul></article>
+          <article class="card"><h3>CSR Grant Eligibility</h3><ul class="pointers"><li>Corporate CSR</li><li>Institutional Funding</li><li>Implementation</li></ul></article>
+          <article class="card"><h3>Climate Profile</h3><ul class="pointers"><li>Certificates</li><li>Projects</li><li>Publications</li><li>Research</li><li>Speaking</li></ul></article>
+          <article class="card"><h3>Networking</h3><ul class="pointers"><li>Innovation</li><li>Research</li><li>Investment</li><li>Policy</li><li>Impact</li></ul></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="your-pathway" aria-labelledby="pathway-title">
+      <div class="container">
+        <header class="section-heading">
+          <h2 id="pathway-title">Your Pathway</h2>
+          <h3>From Interest to Climate Impact</h3>
+        </header>
+
+        <div class="grid pathway-grid">
+          <article class="card pathway-card">
+            <span class="number" aria-hidden="true">1</span>
+            <div><h3>Join</h3><ul class="pointers"><li>Who You Are</li><li>What You Need</li></ul></div>
+          </article>
+          <article class="card pathway-card">
+            <span class="number" aria-hidden="true">2</span>
+            <div><h3>Explore</h3><ul class="pointers"><li>Projects</li><li>Reports</li><li>Events</li><li>Programmes</li><li>Funding</li></ul></div>
+          </article>
+          <article class="card pathway-card">
+            <span class="number" aria-hidden="true">3</span>
+            <div><h3>Participate</h3><ul class="pointers"><li>Internships</li><li>Projects</li><li>Accelerators</li><li>Events</li><li>Research</li></ul></div>
+          </article>
+          <article class="card pathway-card">
+            <span class="number" aria-hidden="true">4</span>
+            <div><h3>Build Your Profile</h3><ul class="pointers"><li>Certificates</li><li>Experience</li><li>Publications</li><li>Mentors</li><li>Visibility</li></ul></div>
+          </article>
+          <article class="card pathway-card">
+            <span class="number" aria-hidden="true">5</span>
+            <div><h3>Access Opportunities</h3><ul class="pointers"><li>Funding</li><li>Investment</li><li>Careers</li><li>Partnerships</li><li>Leadership</li></ul></div>
+          </article>
+          <article class="card pathway-card">
+            <span class="number" aria-hidden="true">6</span>
+            <div><h3>Give Back</h3><ul class="pointers"><li>Alumnus</li><li>Mentor</li><li>Investor</li><li>Donor</li><li>Speaker</li><li>Partner</li></ul></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="join-the-mef-climate-community" aria-labelledby="join-title">
+      <div class="container">
+        <div class="cta">
+          <h2 id="join-title">Join the MEF Climate Community</h2>
+          <h3>Find Your Next Step in Climate Action</h3>
+          <ul class="pointers">
+            <li>Learn</li><li>Volunteer</li><li>Build</li><li>Fund</li><li>Invest</li><li>Partner</li>
+          </ul>
+          <a class="button button-primary" href="#">Join the Community</a>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="philosophy-title">
+      <div class="container philosophy">
+        <h2 id="philosophy-title">Our Philosophy</h2>
+        <blockquote>
+          Climate action grows when people, knowledge, capital, and institutions move together.
+        </blockquote>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>&copy; 2026 Massive Earth Foundation</div>
+      <div>Climate Community &middot; Projects &middot; Research &middot; Accelerators &middot; Partnerships</div>
+    </div>
+  </footer>
+</body>
+</html>
